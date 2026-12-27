@@ -1,0 +1,391 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<meta name="description" content="صفحة واحدة بدل السيرة الذاتية والبورتفوليو: اللي بناه بلينكات تفتح، قراراته ورفضه، أرقامه بمصادرها، وسجل تقدر تسأله.">
+<title>أحمد عصام رمضان · صفحة تتسأل</title>
+<link rel="icon" href="data:,">
+<style>
+  :root{
+    --ink:#141414;
+    --muted:#6a6660;
+    --line:#e2ddd5;
+    --paper:#fbfaf7;
+    --card:#ffffff;
+    --red:#a4161a;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0;
+    background:var(--paper);
+    color:var(--ink);
+    font-family:"Segoe UI","Noto Naskh Arabic","Geeza Pro",Tahoma,system-ui,-apple-system,sans-serif;
+    font-size:17px;
+    line-height:1.8;
+  }
+  main{max-width:700px;margin:0 auto;padding:32px 22px 64px}
+  a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--red);padding-bottom:1px}
+  a:focus-visible,button:focus-visible,input:focus-visible{outline:2px solid var(--red);outline-offset:3px}
+  .top{border-bottom:1px solid var(--line);padding-bottom:22px;margin-bottom:8px}
+  .kicker{font-size:13px;letter-spacing:.04em;color:var(--muted);margin:0 0 10px}
+  h1{font-size:30px;line-height:1.35;margin:0 0 12px;font-weight:700}
+  .lead{font-size:17px;color:#33302c;margin:0}
+  section{padding-top:34px}
+  h2{
+    font-size:14px;font-weight:700;letter-spacing:.06em;color:var(--muted);
+    margin:0 0 4px;display:flex;align-items:center;gap:8px;
+  }
+  h2::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--red);flex:none}
+  .sub{color:var(--muted);font-size:15px;margin:2px 0 18px}
+  .who p{margin:0 0 12px;font-size:19px;line-height:1.75}
+  .item{border-top:1px solid var(--line);padding:16px 0}
+  .item:first-of-type{border-top:0;padding-top:2px}
+  .item h3{margin:0 0 4px;font-size:17px;font-weight:700}
+  .item p{margin:0 0 6px;color:#33302c;font-size:16px}
+  .item .go{font-size:15px;border-bottom:0;color:var(--red);font-weight:600}
+  .item .go::after{content:" ↗";font-weight:400}
+  .item .go:hover{text-decoration:underline}
+  .dec{border-top:1px solid var(--line);padding:16px 0}
+  .dec:first-of-type{border-top:0;padding-top:2px}
+  .dec h3{margin:0 0 6px;font-size:17px;font-weight:700}
+  .dec p{margin:0 0 4px;font-size:16px;color:#33302c}
+  .dec .lab{color:var(--muted);font-size:15px}
+  .num{width:100%;border-collapse:collapse;font-size:16px}
+  .num tr{border-top:1px solid var(--line)}
+  .num tr:first-child{border-top:0}
+  .num th{text-align:right;font-weight:400;padding:11px 0;color:var(--muted);width:58%;font-size:15px}
+  .num td{padding:11px 0;font-weight:600}
+  .ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:8px}
+  .ask form{display:flex;gap:8px;flex-wrap:wrap}
+  .ask input{
+    flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;
+    border:1px solid #d6d0c7;border-radius:10px;background:#fff;color:var(--ink)
+  }
+  .ask button{
+    font:inherit;font-size:16px;font-weight:700;padding:12px 22px;border:0;border-radius:10px;
+    background:var(--ink);color:#fff;cursor:pointer
+  }
+  .ask button:hover{background:#000}
+  .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
+  .chip{
+    font:inherit;font-size:14px;background:#f1ede6;border:1px solid #e2ddd5;border-radius:999px;
+    padding:7px 13px;cursor:pointer;color:#3a3631
+  }
+  .chip:hover{background:#e9e4db}
+  .answer{margin:16px 0 0;padding:14px 16px;border-right:3px solid var(--red);background:#fdfcf9;border-radius:0 10px 10px 0;display:none}
+  .answer.show{display:block}
+  .answer p{margin:0 0 8px;font-size:16.5px}
+  .answer .src{font-size:14px;color:var(--muted);margin:0}
+  .how{font-size:14px;color:var(--muted);margin:14px 0 0;line-height:1.7}
+  .end{border-top:1px solid var(--line);margin-top:38px;padding-top:26px}
+  .end p{margin:0 0 14px;font-size:18px}
+  .btn{
+    display:inline-block;background:var(--ink);color:#fff;border:0;border-bottom:0;
+    padding:14px 26px;border-radius:10px;font-weight:700;font-size:17px
+  }
+  .btn:hover{background:#000}
+  .num2{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+  footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
+  @media (max-width:420px){
+    main{padding:24px 16px 52px}
+    h1{font-size:26px}
+    .who p{font-size:18px}
+    body{font-size:16.5px}
+  }
+</style>
+</head>
+<body>
+<main>
+
+  <div class="top">
+    <p class="kicker">صفحة واحدة · بديل السيرة الذاتية والبورتفوليو</p>
+    <h1>أحمد عصام رمضان</h1>
+    <p class="lead">الصفحة دي مش ملف بيتقرا. كل جملة فيها ليها حاجة تفتحها، وفي آخرها تقدر تسألها.</p>
+  </div>
+
+  <section id="who" class="who">
+    <h2>مين</h2>
+    <p>ببني أنظمة أتمتة للشركات الصغيرة والمصانع وورش التشطيب: الردود، الكتالوج، عروض الأسعار، والمتابعة بتشتغل من غير تدخل يومي.</p>
+    <p>وبعمل المحتوى اللي بيشرح النظام ده لصاحبه ولعملائه، من الفكرة للسكريبت للفيديو للنشر.</p>
+  </section>
+
+  <section id="built">
+    <h2>اللي بناه</h2>
+    <p class="sub">كل لينك هنا اتفتح واتأكد منه النهاردة، ٢٧ ديسمبر ٢٠٢٦. اللي مش فاتح مش موجود في الصفحة.</p>
+
+    <div class="item">
+      <h3>تجربة أتمتة واتساب</h3>
+      <p>محاكاة في المتصفح: تكتب رسالة زي اللي بيكتبها عميل، الرد بيتشكّل قدامك، والبيانات بتتسجل، نوع الطلب والمنطقة والميزانية وميعاد المعاينة والاسم. الصفحة نفسها بتقول إنها محاكاة مش متصلة برقم حقيقي.</p>
+      <a class="go" href="https://ahmedissamramadan.github.io/whatsapp-lead-bot/">افتح التجربة</a>
+    </div>
+
+    <div class="item">
+      <h3>WASL Network</h3>
+      <p>منصة للمؤسسين: ملفات تعريفية، طلب اهتمام متبادل، وبيانات التواصل بتتفتح لما الطرفين يوافقوا بس. هو مؤسسها ومكتوب كده على الموقع.</p>
+      <a class="go" href="https://wasl-network.com">افتح الموقع</a>
+    </div>
+
+    <div class="item">
+      <h3>مكتبة الفيديوهات</h3>
+      <p>٥٩ فيديو في ٢٩ موضوع. كل موضوع بنسختين: طويلة حوالين ٩٠ ثانية تشرح النظام، وقصيرة حوالين ٤٠ ثانية للموبايل. من الردود الليلية لحد تتبع التسليمات ومرتجعات البيع.</p>
+      <a class="go" href="https://ahmedissamramadan.github.io/videos/">افتح المكتبة</a>
+    </div>
+
+    <div class="item">
+      <h3>نور</h3>
+      <p>تطبيق تعلّم ذكاء اصطناعي بالمصري: ٣ دروس ومهمة عملية، ومساعد بيرد من قاعدة معرفة محلية، وبيرجع «مش متأكد» لما ميعرفش. فيه نسخة صوتية ودليل مكتوب، ومكتوب جواه إن المساعد مش هو أحمد الحقيقي.</p>
+      <a class="go" href="https://ahmedissamramadan.github.io/nour/">افتح التطبيق</a>
+    </div>
+
+    <div class="item">
+      <h3>أكاديمية Artelligence</h3>
+      <p>٤ حلقات تعليمية، وكويز جاهزية شركتك للأتمتة في دقيقتين، ودليل بيتنزّل من غير إيميل.</p>
+      <a class="go" href="https://ahmedissamramadan.github.io/artelligence-academy/">افتح الأكاديمية</a>
+    </div>
+
+    <div class="item">
+      <h3>متجر سنديان</h3>
+      <p>متجر أثاث كامل: كتالوج بمقاسات وأسعار، حاسبة شحن وتقسيط، نسخة إنجليزية، ووضع ليلي. الورشة والموقع مش بتاعته، هو بنى الموقع.</p>
+      <a class="go" href="https://sindian.shop">افتح المتجر</a>
+    </div>
+
+    <div class="item">
+      <h3>صفحة الأدلة</h3>
+      <p>نسخة أقدم من نفس الفكرة: أربع حاجات بناها، كل واحدة بلينك يفتح، ومن غير أي رقم أو شهادة.</p>
+      <a class="go" href="https://ahmedissamramadan.github.io/work/">افتح الصفحة</a>
+    </div>
+
+    <div class="item">
+      <h3>تيك توك</h3>
+      <p>٣٤ فيديو، منهم سلسلة أتمتة بالصوت المصري، ومنهم حاجات شخصية أدت أحسن من فيديوهات البراند.</p>
+      <a class="go" href="https://www.tiktok.com/@ahmdesam96">افتح الحساب</a>
+    </div>
+  </section>
+
+  <section id="decisions">
+    <h2>قرارات ورفض</h2>
+    <p class="sub">الجزء اللي مش موجود في أي بورتفوليو: اللي اتقال له لأ، وليه.</p>
+
+    <div class="dec">
+      <h3>اسم عميل التشطيب مش هيظهر علنًا</h3>
+      <p><span class="lab">السبب:</span> البيزنس عنده خصوصية، ودراسة الحالة تكفي من غير اسم.</p>
+      <p><span class="lab">الدليل:</span> القرار اتقال ٤ ديسمبر واتأكد تاني ١١ ديسمبر، ومن يومها بيظهر كدراسة حالة من غير اسم.</p>
+    </div>
+
+    <div class="dec">
+      <h3>الأرقام اللي مش بتتحقق اتشالت من صفحاتي</h3>
+      <p><span class="lab">السبب:</span> رقم من غير مصدر بيخلي أول سؤال يسقط الصفحة كلها.</p>
+      <p><span class="lab">الدليل:</span> ١٢٠+ مؤسس و١٤٠+ مستثمر و٢٤ شركة على WASL، و٨٣ مستثمر و١٧٨ أصل على صفحة الخدمات، كلهم مشيت من غير دليل فاتشالوا، والصفحة اتبنت تاني من غيرهم في ١٢ ديسمبر.</p>
+    </div>
+
+    <div class="dec">
+      <h3>وش مش وشي مش هيتحط في فيديو</h3>
+      <p><span class="lab">السبب:</span> صورة قريبة من شكلي ومش أنا بتكسر الثقة أسرع من أي حاجة تانية.</p>
+      <p><span class="lab">الدليل:</span> في فيديو Yupp اخترت سيلويت بدل وش AI، ٨ ديسمبر.</p>
+    </div>
+
+    <div class="dec">
+      <h3>مفيش لوجو في أول ثانية</h3>
+      <p><span class="lab">السبب:</span> اللوجو مش أول حاجة العين محتاجة تشوفها، المشكلة هي.</p>
+      <p><span class="lab">الدليل:</span> تحليلات تيك توك ٨ ديسمبر: ٤٢٢ مشاهدة، ١٤ حفظ، متوسط مشاهدة ١٠.٥ ثانية من ٤٦، وأغلب اللي خرجوا خرجوا عند الثانية ١، وكان الافتتاح لوجو.</p>
+    </div>
+
+    <div class="dec">
+      <h3>موقع مش بتاعي مش بعدل فيه من غير كلمة صاحبه</h3>
+      <p><span class="lab">السبب:</span> القرار قراره هو، مش قراري أنا.</p>
+      <p><span class="lab">الدليل:</span> تعديلات سنديان اتأجلت ٨ ديسمبر لحد ما يتأكد مع صاحب الورشة، مع إن التعديلات كانت جاهزة.</p>
+    </div>
+
+    <div class="dec">
+      <h3>الكلام العام مش هيطلع باسمي</h3>
+      <p><span class="lab">السبب:</span> نص من غير حياتي بيتقرا زي أي نص تاني.</p>
+      <p><span class="lab">الدليل:</span> رفضت كاروسيل كامل مبني على كلام عام ورسومات مش بتاعتي، واتبنى تاني من حياته هو، ٧ ديسمبر.</p>
+    </div>
+  </section>
+
+  <section id="numbers">
+    <h2>أرقام</h2>
+    <p class="sub">كل رقم هنا بتاريخه ومصدره. مفيش رقم من غير مصدر، ومفيش نسبة مئوية.</p>
+    <table class="num">
+      <tr><td>٥٩ فيديو · ٢٩ موضوع</td><th>مكتبة الفيديوهات، ٢٧ ديسمبر</th></tr>
+      <tr><td>٣٤ فيديو · ١٤٨ متابع</td><th>حساب تيك توك، ٢٧ ديسمبر</th></tr>
+      <tr><td>٤٢٢ مشاهدة · ١٤ حفظ · ١٠.٥ ث من ٤٦</td><th>لوحة تيك توك، ٨ ديسمبر</th></tr>
+      <tr><td>١٢.٧ ألف متابع على لينكدإن</td><th>لوحة لينكدإن، ٥ ديسمبر</th></tr>
+      <tr><td>٢٦ منشور في أسبوع · أقل من ١٠٠ ظهور · ٥ نقرات على اللينك في ٩٠ يوم</td><th>تحليل لوحة لينكدإن، ٧ ديسمبر</th></tr>
+      <tr><td>١٥٠٠٠ جنيه · تسليم ١٠ أيام · ٣٠ يوم دعم</td><th>عرض الأتمتة، ١٢ ديسمبر</th></tr>
+    </table>
+    <p class="how">في الصفحة أرقام وحشة كمان، زي ٢٦ منشور في أسبوع وأقل من ١٠٠ ظهور. الرقم اللي بيتحط لما يبان حلو بس مش رقم، ده إعلان.</p>
+  </section>
+
+  <section id="ask">
+    <h2>اسأل</h2>
+    <p class="sub">اكتب سؤال عن شغله. الإجابة بتتجمّع من سجل مكتوب مسبقًا، ومعاها مصدرها.</p>
+    <div class="ask">
+      <form id="askForm" autocomplete="off">
+        <input id="q" type="text" placeholder="مثال: بنى إيه بالظبط؟" aria-label="سؤالك">
+        <button type="submit">اسأل</button>
+      </form>
+      <div class="chips" id="chips">
+        <button class="chip" type="button">مين هو؟</button>
+        <button class="chip" type="button">بنى إيه؟</button>
+        <button class="chip" type="button">السعر كام؟</button>
+        <button class="chip" type="button">إيه اللي مش هتلاقيه هنا؟</button>
+        <button class="chip" type="button">ليه شال أرقام؟</button>
+      </div>
+      <div class="answer" id="answer" aria-live="polite">
+        <p id="atext"></p>
+        <p class="src" id="asrc"></p>
+      </div>
+      <p class="how" id="how">
+        مفيش موديل لغوي في الصفحة دي. السجل ٢٧ مدخل مكتوبين بإيد، كل واحد مربوط بمصدره، والبحث بيطابق كلمات سؤالك مع كلمات المدخل. لو أعلى تطابق أقل من الحد، بترجع «مش عندي» بدل ما تخمّن. مفيش أي اتصال بخدمة خارجية، الصفحة ملف واحد.
+      </p>
+    </div>
+  </section>
+
+  <section class="end" id="contact">
+    <h2>تواصل</h2>
+    <p>لو عندك سؤال مش في السجل، أو مشروع، الكلام على واتساب أسرع.</p>
+    <a class="btn" href="https://wa.me/201008547934">كلّمه على واتساب</a>
+  </section>
+
+  <footer>
+    © ٢٠٢٦ أحمد عصام رمضان · الصفحة دي مش مفهرسة في محركات البحث · آخر تحديث ٢٧ ديسمبر ٢٠٢٦
+  </footer>
+
+</main>
+
+<script>
+(function(){
+  var W = "https://ahmedissamramadan.github.io/";
+  var KB = [
+    {k:"مين هو احمد عصام انت بتعمل ايه شغل تعريف", a:"أحمد عصام رمضان، باني أنظمة أتمتة ومحتوى. بيبني للشركات الصغيرة والمصانع وورش التشطيب أنظمة بتشيل الردود والكتالوج وعروض الأسعار والمتابعة، وبيعمل المحتوى اللي بيشرح النظام ده لصاحبه ولعملائه.", s:"قسم مين، في الصفحة دي", u:"#who"},
+    {k:"بنى ايه مشاريع حاجات شغل اعمال", a:"تمان حاجات، وكل واحدة بلينك في قسم اللي بناه: تجربة أتمتة واتساب، WASL Network، مكتبة ٥٩ فيديو، تطبيق نور، أكاديمية Artelligence، متجر سنديان، صفحة الأدلة، وحساب تيك توك.", s:"قسم اللي بناه", u:"#built"},
+    {k:"ديمو تجربة محاكاة اتومتة واتساب بوت رسايل", a:"محاكاة في المتصفح: بتكتب رسالة زي اللي بيكتبها عميل، والرد بيتشكّل قدامك، والبيانات بتتسجل، نوع الطلب والمنطقة والميزانية وميعاد المعاينة والاسم. الصفحة نفسها بتقول إنها محاكاة مش متصلة برقم حقيقي.", s:"تجربة أتمتة واتساب", u:W+"whatsapp-lead-bot/"},
+    {k:"wasl واصل منصة مؤسسين مستثمرين", a:"منصة للمؤسسين: ملفات تعريفية، طلب اهتمام متبادل، وبيانات التواصل بتتفتح لما الطرفين يوافقوا بس. هو مؤسسها ومكتوب كده على الموقع.", s:"WASL Network", u:"https://wasl-network.com"},
+    {k:"فيديوهات مكتبة كام فيديو مواضيع", a:"٥٩ فيديو في ٢٩ موضوع. كل موضوع بنسختين: طويلة حوالين ٩٠ ثانية تشرح النظام، وقصيرة حوالين ٤٠ ثانية للموبايل. من الردود الليلية لحد تتبع التسليمات ومرتجعات البيع.", s:"مكتبة الفيديوهات", u:W+"videos/"},
+    {k:"نور تطبيق تعلم محو الامية مساعد", a:"تطبيق تعلّم ذكاء اصطناعي بالمصري: ٣ دروس ومهمة عملية، ومساعد بيرد من قاعدة معرفة محلية، وبيرجع مش متأكد لما ميعرفش. فيه نسخة صوتية ودليل مكتوب، ومكتوب جواه إن المساعد مش هو أحمد الحقيقي.", s:"تطبيق نور", u:W+"nour/"},
+    {k:"اكاديمية حلقات كويز جاهزية", a:"٤ حلقات تعليمية، وكويز جاهزية شركتك للأتمتة في دقيقتين، ودليل بيتنزّل من غير إيميل.", s:"أكاديمية Artelligence", u:W+"artelligence-academy/"},
+    {k:"سنديان اثاث متجر ورشة", a:"متجر أثاث كامل: كتالوج بمقاسات وأسعار، حاسبة شحن وتقسيط، نسخة إنجليزية، ووضع ليلي. الورشة والموقع مش بتاعته، هو بنى الموقع.", s:"متجر سنديان", u:"https://sindian.shop"},
+    {k:"السعر كام بكام تكلفة فلوس سعر", a:"عرض واحد: ١٥٠٠٠ جنيه مرة واحدة، تسليم ١٠ أيام، و٣٠ يوم دعم بعد التسليم. صيانة شهرية اختيارية بـ٢٠٠٠ جنيه. مفيش باكدجات ولا أسعار بالدولار.", s:"عرض الأتمتة، ١٢ ديسمبر ٢٠٢٦", u:W+"site-clean-preview/"},
+    {k:"التسليم مدة كام يوم وقت", a:"التسليم ١٠ أيام من الاتفاق، و٣٠ يوم دعم بعد التسليم.", s:"عرض الأتمتة، ١٢ ديسمبر ٢٠٢٦", u:W+"site-clean-preview/"},
+    {k:"الكود ملكية بعد التسليم حقوق", a:"الكود والردود بقت للعميل بعد آخر قسط. وهو بيحتفظ بحقه إنه يعيد استخدام الأدوات اللي بناها.", s:"شروط العرض، ١٢ ديسمبر ٢٠٢٦", u:W+"site-clean-preview/"},
+    {k:"الدفع دفع مقدم اقساط انستاباي فودافون", a:"٥٠٪ مقدم و٥٠٪ عند التسليم، بإنستاباي أو فودافون كاش أو تحويل بنكي.", s:"ورقة الشروط، ٥ ديسمبر ٢٠٢٦"},
+    {k:"بتشتغل بيشتغل مع مين عملاء شركات نوع", a:"شركات صغيرة، مصانع، ورش وشركات تشطيب. الشغل على مشروع محدد بتسليم واضح، مش استشارات مفتوحة.", s:"صفحة الأدلة", u:W+"work/"},
+    {k:"فين مقره مكان المنصورة القاهرة مصر", a:"المنصورة، مصر.", s:"بيانات التواصل، ديسمبر ٢٠٢٦"},
+    {k:"بيستخدم ايه ادوات تكنولوجيا برمجة", a:"واجهات وفرونت إند: Figma وHTML وCSS وTailwind وJavaScript وTypeScript وReact وNext.js. باك إند وأتمتة: Node وPython وSQLite وn8n وMake وWhatsApp Business API.", s:"سجل الأدوات، ديسمبر ٢٠٢٦"},
+    {k:"السيرة الذاتية cv خبرة وظايف تاريخ شغلانة", a:"الصفحة دي مش فيها سيرة وظيفية بالتواريخ. اللي فيها: اللي بناه، اللي رفضه، والأرقام اللي بتتحقق. السيرة بالتواريخ مش منشورة هنا.", s:"الصفحة دي"},
+    {k:"لينكدإن لينكدان متابعين", a:"١٢.٧ ألف متابع على لينكدإن حسب لوحة الحساب في ٥ ديسمبر. وتحليل ٧ ديسمبر لقى ٢٦ منشور في أسبوع، متوسط أقل من ١٠٠ ظهور، و٥ نقرات على اللينك في ٩٠ يوم. الرقمين من نفس اللوحة.", s:"لوحة لينكدإن، ٥ و٧ ديسمبر"},
+    {k:"تيك توك تيكتوك متابعين فيديو", a:"٣٤ فيديو و١٤٨ متابع على @ahmdesam96، بتاريخ ٢٧ ديسمبر.", s:"حساب تيك توك، ٢٧ ديسمبر ٢٠٢٦", u:"https://www.tiktok.com/@ahmdesam96"},
+    {k:"اسم العميل التشطيب مين عميل", a:"مش مذكور بالاسم. ده قرار: البيزنس عنده خصوصية، ودراسة الحالة تكفي من غير اسم.", s:"قرارات ورفض، ٤ و١١ ديسمبر"},
+    {k:"ليه شال ارقام شيلتها 120 140 83 178 وازل", a:"١٢٠+ مؤسس و١٤٠+ مستثمر و٢٤ شركة على WASL، و٨٣ مستثمر و١٧٨ أصل على صفحة الخدمات، اتشالوا لأنهم مش بيتحققوا. اللي مش بيتحقق مش بيتنشر.", s:"قرارات ورفض، ٧ و١٢ ديسمبر"},
+    {k:"وش صورته شكله ذكاء اصطناعي فيديو سيلويت", a:"مش بيحط وش قريب من شكله ومش هو. في فيديو Yupp اختار سيلويت بدل وش AI، ٨ ديسمبر.", s:"قرارات ورفض، ٨ ديسمبر"},
+    {k:"لوجو اول الفيديو افتتاح", a:"مفيش لوجو في أول ثانية. التحليلات قالت إن أغلب المشاهدين خرجوا عند الثانية ١ من ٤٦، فبقى الافتتاح بالمشكلة.", s:"قرارات ورفض، ٨ ديسمبر"},
+    {k:"مش موجود ناقص هتلاقي ايه اسرار", a:"مش هتلاقي هنا: أسماء عملاء، أرقام من غير مصدر، نسب مئوية، سيرة وظيفية بالتواريخ، أو وشوش AI مش وشه. اللي مش بيتحقق مش بينزل.", s:"الصفحة دي"},
+    {k:"الصفحة طريقة ازاي بحث سجل مطابقة", a:"ملف واحد، من غير أي اتصال خارجي. السجل ٢٧ مدخل مكتوبين بإيد، والبحث بيطابق كلمات سؤالك مع كلمات المدخل. لو أعلى تطابق أقل من الحد، بترجع مش عندي بدل ما تخمّن.", s:"قسم اسأل"},
+    {k:"تواصل واتساب رقم كلم", a:"واتساب: ٠١٠٠٨٥٤٧٩٣٤. لينك مباشر في آخر الصفحة.", s:"قسم تواصل", u:"#contact"},
+    {k:"متاح شغل وظيفة مشروع شغل مع فريق", a:"الشغل المتاح على الصفحة: مشروع محدد بتسليم واضح. التفاصيل على واتساب.", s:"صفحة الأدلة", u:W+"work/"},
+    {k:"محتوى كتابة ذكاء اصطناعي بيكتب فيديو سكريبت", a:"المحتوى بيتكتب ويتنفذ بالأدوات، بس القرار والرفض منه هو. الصفحة دي نفسها مبنية من غير أي موديل لغوي شغال، البحث فيها مطابقة كلمات في سجل مكتوب.", s:"قسم اسأل"}
+  ];
+
+  var STOP = {"من":1,"في":1,"عن":1,"على":1,"مع":1,"ايه":1,"إيه":1,"كام":1,"مين":1,"هو":1,"هي":1,"ده":1,"دي":1,"اللي":1,"ليه":1,"هل":1,"كان":1,"كانت":1,"او":1,"أو":1,"و":1,"بس":1,"يعني":1,"بتاع":1,"بتاعته":1,"فيه":1,"فيه":1,"بعد":1,"قبل":1,"بين":1,"كل":1,"حاجة":1,"حاجات":1,"شيء":1,"شىء":1};
+
+  function norm(s){
+    return s.toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g,"")
+      .replace(/[أإآٱ]/g,"ا")
+      .replace(/ى/g,"ي")
+      .replace(/ة/g,"ه")
+      .replace(/ؤ/g,"و")
+      .replace(/ئ/g,"ي")
+      .replace(/[^\u0621-\u064Aa-z0-9]+/g," ")
+      .trim();
+  }
+
+  var docs = KB.map(function(e,i){
+    var toks = {};
+    norm(e.k).split(" ").forEach(function(t){ if(t.length>1) toks[t]=1; });
+    return {i:i, e:e, toks:toks, keys:Object.keys(toks)};
+  });
+
+  // document frequency for idf
+  var df = {};
+  docs.forEach(function(d){ d.keys.forEach(function(t){ df[t]=(df[t]||0)+1; }); });
+  var N = docs.length;
+
+  function tokens(q){
+    var raw = norm(q).split(" ").filter(function(t){ return t.length>1; });
+    var qt = raw.filter(function(t){ return !STOP[t]; });
+    return qt.length ? qt : raw;
+  }
+
+  function scoreQuery(q){
+    var qt = tokens(q);
+    if(!qt.length) return [];
+    var res = docs.map(function(d){
+      var s = 0, hit = 0;
+      qt.forEach(function(t){
+        var w = Math.log(1 + N/(1+(df[t]||0)));
+        var found = false;
+        for(var j=0;j<d.keys.length;j++){
+          var k = d.keys[j];
+          if(k===t){ found=true; break; }
+          if(t.length>=4 && (k.indexOf(t)===0 || t.indexOf(k)===0)){ found=true; break; }
+        }
+        if(found){ s += w; hit++; }
+      });
+      return {d:d, s:s, hit:hit};
+    }).filter(function(r){ return r.hit>0; });
+    res.sort(function(a,b){ return (b.s-a.s) || (a.d.keys.length-b.d.keys.length); });
+    return res;
+  }
+
+  var answerEl = document.getElementById("answer");
+  var aText = document.getElementById("atext");
+  var aSrc = document.getElementById("asrc");
+  var input = document.getElementById("q");
+
+  function show(html, srcHtml){
+    aText.innerHTML = html;
+    aSrc.innerHTML = srcHtml || "";
+    answerEl.className = "answer show";
+  }
+
+  function ask(q){
+    q = (q||"").trim();
+    if(!q){
+      show("اكتب سؤال الأول.");
+      return;
+    }
+    var r = scoreQuery(q);
+    var qt = tokens(q);
+    if(!r.length || r[0].hit < Math.max(1, Math.ceil(qt.length*0.34))){
+      show("مش عندي إجابة للسؤال ده في السجل. السجل فيه: اللي بناه، قراراته ورفضه، أرقامه، السعر، وإزاي الصفحة بتشتغل. جرّب واحدة من دول، أو اسأل على واتساب.",
+           "مفيش تطابق كافي · <a href=\"#contact\">كلّمه على واتساب</a>");
+      return;
+    }
+    var top = r[0].d.e;
+    var src = "المصدر: " + top.s;
+    if(top.u){
+      src += " · <a href=\"" + top.u + "\" target=\"_blank\" rel=\"noopener\">افتح</a>";
+    }
+    show(top.a, src);
+  }
+
+  document.getElementById("askForm").addEventListener("submit", function(ev){
+    ev.preventDefault();
+    ask(input.value);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll(".chip"), function(b){
+    b.addEventListener("click", function(){
+      input.value = b.textContent;
+      ask(b.textContent);
+    });
+  });
+})();
+</script>
+</body>
+</html>
