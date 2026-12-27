@@ -53,11 +53,12 @@
   .dec h3{margin:0 0 6px;font-size:17px;font-weight:700}
   .dec p{margin:0 0 4px;font-size:16px;color:#33302c}
   .dec .lab{color:var(--muted);font-size:15px}
-  .num{width:100%;border-collapse:collapse;font-size:16px}
-  .num tr{border-top:1px solid var(--line)}
-  .num tr:first-child{border-top:0}
-  .num th{text-align:right;font-weight:400;padding:11px 0;color:var(--muted);width:58%;font-size:15px}
-  .num td{padding:11px 0;font-weight:600}
+  .num{list-style:none;margin:0;padding:0;font-size:16px}
+  .num li{border-top:1px solid var(--line);padding:12px 0}
+  .num li:first-child{border-top:0;padding-top:2px}
+  .num .fig{display:block;font-weight:600;font-size:16.5px;unicode-bidi:isolate}
+  .num .fig bdi{unicode-bidi:isolate}
+  .num .nsrc{display:block;color:var(--muted);font-size:14.5px;margin-top:3px}
   .ask{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-top:8px}
   .ask form{display:flex;gap:8px;flex-wrap:wrap}
   .ask input{
@@ -90,9 +91,9 @@
   .num2{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
   @media (max-width:480px){
-    .num tr{display:block;padding:12px 0}
-    .num td{display:block;padding:0 0 2px;font-size:16px}
-    .num th{display:block;width:auto;padding:0;font-size:14px}
+    .num li{padding:12px 0}
+    .num .fig{font-size:16px}
+    .num .nsrc{font-size:14px}
   }
   @media (max-width:420px){
     main{padding:24px 16px 52px}
@@ -214,14 +215,14 @@
   <section id="numbers">
     <h2>أرقام</h2>
     <p class="sub">كل رقم هنا بتاريخه ومصدره. مفيش رقم من غير مصدر، ومفيش نسبة مئوية.</p>
-    <table class="num">
-      <tr><td>٥٩ فيديو · ٢٩ موضوع</td><th>مكتبة الفيديوهات، ٢٧ ديسمبر</th></tr>
-      <tr><td>٣٤ فيديو · ١٤٨ متابع</td><th>حساب تيك توك، ٢٧ ديسمبر</th></tr>
-      <tr><td>٤٢٢ مشاهدة · ١٤ حفظ · ١٠٫٥ ث من ٤٦</td><th>لوحة تيك توك، ٨ ديسمبر</th></tr>
-      <tr><td>١٢٫٧ ألف متابع على لينكدإن</td><th>لوحة لينكدإن، ٥ ديسمبر</th></tr>
-      <tr><td>٢٦ منشور في أسبوع · أقل من ١٠٠ ظهور · ٥ نقرات على اللينك في ٩٠ يوم</td><th>تحليل لوحة لينكدإن، ٧ ديسمبر</th></tr>
-      <tr><td>١٥٠٠٠ جنيه · تسليم ١٠ أيام · ٣٠ يوم دعم</td><th>عرض الأتمتة، ١٢ ديسمبر</th></tr>
-    </table>
+    <ul class="num">
+      <li><span class="fig"><bdi>٥٩</bdi> فيديو في <bdi>٢٩</bdi> موضوع</span><span class="nsrc">مكتبة الفيديوهات، ٢٧ ديسمبر</span></li>
+      <li><span class="fig"><bdi>٣٤</bdi> فيديو و<bdi>١٤٨</bdi> متابع</span><span class="nsrc">حساب تيك توك، ٢٧ ديسمبر</span></li>
+      <li><span class="fig"><bdi>٤٢٢</bdi> مشاهدة، و<bdi>١٤</bdi> حفظ، ومتوسط المشاهدة <bdi>١٠٫٥</bdi> ثانية من <bdi>٤٦</bdi></span><span class="nsrc">لوحة تيك توك، ٨ ديسمبر</span></li>
+      <li><span class="fig"><bdi>١٢٫٧</bdi> ألف متابع على لينكدإن</span><span class="nsrc">لوحة لينكدإن، ٥ ديسمبر</span></li>
+      <li><span class="fig"><bdi>٢٦</bdi> منشور في أسبوع، بأقل من <bdi>١٠٠</bdi> ظهور، و<bdi>٥</bdi> نقرات على اللينك في <bdi>٩٠</bdi> يوم</span><span class="nsrc">تحليل لوحة لينكدإن، ٧ ديسمبر</span></li>
+      <li><span class="fig"><bdi>١٥٠٠٠</bdi> جنيه، تسليم <bdi>١٠</b> أيام، و<bdi>٣٠</b> يوم دعم</span><span class="nsrc">عرض الأتمتة، ١٢ ديسمبر</span></li>
+    </ul>
     <p class="how">في الصفحة أرقام وحشة كمان، زي ٢٦ منشور في أسبوع وأقل من ١٠٠ ظهور. الرقم اللي بيتحط لما يبان حلو بس مش رقم، ده إعلان.</p>
   </section>
 
@@ -393,4 +394,4 @@
 })();
 </script>
 </body>
-</html>
+      </html>
