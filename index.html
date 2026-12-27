@@ -64,17 +64,17 @@
     flex:1 1 220px;min-width:0;font:inherit;font-size:16px;padding:12px 14px;
     border:1px solid #d6d0c7;border-radius:10px;background:#fff;color:var(--ink)
   }
-  .ask button{
+  .ask form button{
     font:inherit;font-size:16px;font-weight:700;padding:12px 22px;border:0;border-radius:10px;
     background:var(--ink);color:#fff;cursor:pointer
   }
-  .ask button:hover{background:#000}
+  .ask form button:hover{background:#000}
   .chips{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 0}
-  .chip{
-    font:inherit;font-size:14px;background:#f1ede6;border:1px solid #e2ddd5;border-radius:999px;
+  .ask .chip{
+    font:inherit;font-size:14px;font-weight:400;background:#f1ede6;border:1px solid #e2ddd5;border-radius:999px;
     padding:7px 13px;cursor:pointer;color:#3a3631
   }
-  .chip:hover{background:#e9e4db}
+  .ask .chip:hover{background:#e9e4db}
   .answer{margin:16px 0 0;padding:14px 16px;border-right:3px solid var(--red);background:#fdfcf9;border-radius:0 10px 10px 0;display:none}
   .answer.show{display:block}
   .answer p{margin:0 0 8px;font-size:16.5px}
@@ -89,6 +89,11 @@
   .btn:hover{background:#000}
   .num2{font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
   footer{margin-top:44px;border-top:1px solid var(--line);padding-top:18px;color:var(--muted);font-size:13px;line-height:1.7}
+  @media (max-width:480px){
+    .num tr{display:block;padding:12px 0}
+    .num td{display:block;padding:0 0 2px;font-size:16px}
+    .num th{display:block;width:auto;padding:0;font-size:14px}
+  }
   @media (max-width:420px){
     main{padding:24px 16px 52px}
     h1{font-size:26px}
